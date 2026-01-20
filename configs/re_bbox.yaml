@@ -1,0 +1,102 @@
+train_file: [/path/to/GeoText1652_Dataset/train.json]
+
+test_file: "/path/to/test_951_version.json" 
+# test_file: /path/to/test_24G_version.json
+image_root: /path/to/GeoText1652_Dataset/images
+
+# test_file: /path/to/ERA_Dataset/test.json
+# image_root: /path/to/ERA_Dataset/images
+
+## Vision Encoder
+vision_config: configs/config_swinB_384.json
+
+use_clip_vit: false
+#image_res: 384
+#patch_size: 16
+
+use_swin: true
+image_res: 384
+patch_size: 32
+
+
+## Text Encoder
+use_roberta: false
+text_config: configs/config_bert.json    # ['configs/config_bert.json', 'configs/config_roberta.json']
+text_encoder: /path/to/geotext/GeoText-1652/GeoText1652_model/bert    # ['data/bert-base-uncased', 'data/roberta-base']
+
+
+## Training
+batch_size_train: 32
+# batch_size_test: 768
+batch_size_test: 64
+# batch_size_test_text: 2048
+batch_size_test_text: 1024
+max_tokens: 50
+embed_dim: 256
+temp: 0.07
+# k_test: 256
+k_test: 256
+
+do_eval: true
+eval_interval: 1
+best_metric: r_mean
+eval_amp: false
+
+eval_building_level: true
+# - 
+eval_save_steps: 50
+save_every_epoch: false
+
+eval_distributed: true
+eval_log_every: 1
+eval_cache_dir: ''
+eval_cache_reuse: false
+eval_load_batch_i2t: 4096
+eval_load_batch_t2i: 3072
+itc_weight: 1.0
+itm_weight: 1.0
+grounding_weight: 0.1
+
+## Training Speed (AMP + DataLoader)
+use_amp: false
+amp_dtype: fp16
+
+num_workers: 8
+persistent_workers: true
+prefetch_factor: 4
+
+
+optimizer: {opt: adamW, lr: 3e-5, weight_decay: 0.01, lr_mult: 2}
+schedular: {sched: linear, lr: 3e-5, epochs: 2, num_warmup_steps: 0.1}
+
+use_spatial_loss: false
+use_region_itc: true
+region_itc_weight: 0.6
+
+use_rank_loss: true
+rank_loss_weight: 0.6
+rank_margin: 0.25
+
+use_nta: true
+nta_num_replacements: 7
+
+use_vd: true
+vd_path: /path/to/vd.pt
+vd_size: 2048
+vd_topk: 3
+vd_ema: 0.995
+
+use_nva: true
+nva_replace_ratio: 0.9
+nva_mix_self: 0.3
+nva_mix_neighbor: 0.7
+
+
+vd_token_ratio: 0.9
+
+log_detail: false
+log_detail_freq: 50
+log_detail_itc: true
+log_detail_ritc: true
+log_detail_nta: true
+log_detail_nva: true
